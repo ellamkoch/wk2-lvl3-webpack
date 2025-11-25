@@ -1,0 +1,64 @@
+/* Base styles for the Webpack Bundler Demo.
+ - On Day 1 this file is not yet processed by Webpack.
+ - We will configure SCSS loaders and import it from JS on Day 2.
+ SCSS allows:
+  - variables ($name: value)
+  - nesting (header { h1 {} })
+  - cleaner organization
+  - reusable color/themes
+
+/*  SCSS Variables
+//    These act like constants we can reuse anywhere */
+$bg-color: #0f172a;
+$text-color: #e5e7eb;
+$card-bg-color: #111827;
+$accent-color: #38bdf8;
+
+/* Global box-sizing reset to make layouts predictable and get rid of any pre-set styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Body Styles
+//    Uses SCSS variables instead of hard-coded colors.
+//    This is part of why SCSS makes styling cleaner. */
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background-color: $bg-color;
+  color: $text-color;
+}
+
+/* App Container
+//  SCSS lets us style based on class names Webpack bundles. */
+.root {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: $card-bg-color;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 40%);
+}
+
+/* Header Component
+//    Demonstrates SCSS nesting.
+//    Instead of writing .app-header h1 { ... }
+//    we can nest the h1 inside. */
+.app-header {
+  margin-bottom: 1.5rem;
+
+  h1 {
+    margin-bottom: 0.5rem;
+    color: $accent-color;
+  }
+}
+
+/* Footer Component */
+.app-footer {
+  margin-top: 2rem;
+  text-align: center;
+  opacity: 0.8;
+}
