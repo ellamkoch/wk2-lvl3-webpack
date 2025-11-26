@@ -44,24 +44,24 @@ module.exports = { // Where Webpack starts bundling
     // For Day 1 we do not configure loaders yet (only JS bundling).
     module: {
         rules: [
-      {
-        // Handle .scss files with sass-loader, css-loader, and style-loader
-        test: /\.scss$/i,
-        use: [
-          "style-loader", // 3. Injects styles into the DOM
-          "css-loader",   // 2. Turns CSS into CommonJS modules
-          "sass-loader"   // 1. Compiles SCSS to CSS
+            {
+            // Handle .scss files with sass-loader, css-loader, and style-loader
+                test: /\.scss$/i,
+                use: [
+                    "style-loader", // 3. Injects styles into the DOM
+                    "css-loader",   // 2. Turns CSS into CommonJS modules
+                    "sass-loader"   // 1. Compiles SCSS to CSS
+                ]
+            }
         ]
-      }
-    ]
-  },
+    },
 
     // plugins
     plugins: [
- // Generate an index.html in dist using src/index.html as a template and injects our bundled <script> tag.
-    new HtmlWebpackPlugin({
-      template: "./src/index.html",
-      title: "Webpack Bundler Demo"
-    })
-  ]
+    // Generate an index.html in dist using src/index.html as a template and injects our bundled <script> tag.
+        new HtmlWebpackPlugin({
+            template: "./src/index.html",
+            title: "Webpack Bundler Demo"
+        })
+    ]
 };
