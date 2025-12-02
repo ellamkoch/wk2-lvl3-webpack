@@ -4,6 +4,9 @@
 //-Mode: development by default (overridden via scripts)
 //-devServer: services files from dist and opens browser
 //-HtmlWebpackPlugin: uses src/index.html as a template
+// - Loaders:
+//  *  - SCSS via sass-loader, css-loader and style-loader
+//  */
 
 // This file tells Webpack:
 // - Where the app starts (entry)
@@ -16,7 +19,7 @@ const path = require('path');
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 
 // @type {import('webpack').Configuration}
-module.exports ={ // Where Webpack starts bundling
+module.exports = { // Where Webpack starts bundling
     entry: './src/index.js', // Main entry point of the application
 
 // Output config
@@ -40,14 +43,25 @@ module.exports ={ // Where Webpack starts bundling
     },
     // For Day 1 we do not configure loaders yet (only JS bundling).
     module: {
-        rules: []
-  },
+        rules: [
+            {
+            // Handle .scss files with sass-loader, css-loader, and style-loader
+                test: /\.scss$/i,
+                use: [
+                    "style-loader", // 3. Injects styles into the DOM
+                    "css-loader",   // 2. Turns CSS into CommonJS modules
+                    "sass-loader"   // 1. Compiles SCSS to CSS
+                ]
+            }
+        ]
+    },
+
     // plugins
     plugins: [
- // Generate an index.html in dist using src/index.html as a template and injects our bundled <script> tag.
-    new HtmlWebpackPlugin({
-      template: "./src/index.html",
-      title: "Webpack Bundler Demo"
-    })
-  ]
+    // Generate an index.html in dist using src/index.html as a template and injects our bundled <script> tag.
+        new HtmlWebpackPlugin({
+            template: "./src/index.html",
+            title: "Webpack Bundler Demo"
+        })
+    ]
 };

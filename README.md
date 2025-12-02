@@ -117,3 +117,104 @@ This confirmed that the modular JavaScript structure, Webpack configuration, and
 * How to write SCSS and prepare it for loader processing
 * How to set up scripts and linters for a real development workflow
 
+## Week 2 – Day 2: SCSS Loader, Folder Structure Updates, and Tree Shaking
+
+Day 2 focused on expanding the Webpack setup from Day 1. The main goals were to wire SCSS into the build process using loaders, introduce additional utility modules to demonstrate tree shaking, and confirm that both development and production builds behave as expected.
+
+### Goal for Day 2
+
+The objectives for today were:
+
+* Install and configure the SCSS loader chain in Webpack
+* Import the SCSS file so Webpack can process it
+* Add a new strings.js utility file with multiple named exports
+* Update index.js to import only one of those functions to demonstrate tree shaking
+* Run both the dev server and production build to verify everything is working
+* Run linters to ensure the project remains clean and consistent
+
+### What I Did
+
+#### 1. Installed SCSS loader packages
+
+I installed the required loader stack for SCSS:
+
+* `style-loader`
+* `css-loader`
+* `sass`
+* `sass-loader`
+
+These packages allow Webpack to take a `.scss` file, compile it into CSS, turn the CSS into a JavaScript module, and inject the resulting styles into the page.
+
+#### 2. Updated `webpack.config.js` to process `.scss` files
+
+Inside the `module.rules` array, I added a rule for `.scss` files that uses all three loaders in the correct order:
+
+* `sass-loader` compiles SCSS to CSS
+* `css-loader` resolves imports and turns CSS into a JavaScript module
+* `style-loader` injects the final styles into the DOM
+
+With this rule in place, Webpack can process my SCSS file during both development and production builds.
+
+#### 3. Updated `index.js` to import the SCSS
+
+At the top of `src/index.js`, I added:
+
+import "./styles.scss";
+
+This tells Webpack to run the SCSS file through the loader chain. After this change, the browser correctly displayed the background colors, layout, and component styling defined in `styles.scss`.
+
+#### 4. Added `utils/strings.js` with multiple exports
+
+I created a new file, `src/utils/strings.js`, with three named exports:
+
+* `capitalize(text)`
+* `reverse(text)`
+* `toKebabCase(text)`
+
+Each function is documented, and only one of them is intended to be used on Day 2.
+
+#### 5. Updated `src/index.js` to import only `toKebabCase`
+
+To demonstrate how tree shaking works, I imported only:
+
+import { toKebabCase } from "./utils/strings.js";
+
+This means Webpack should remove `capitalize` and `reverse` from the final production bundle because they are unused.
+
+I then displayed the kebab-cased version of “Webpack Bundler Demo” to confirm the function was working inside the app.
+
+#### 6. Verified styles and module behavior in the browser
+
+After running `npm run dev`, the browser correctly displayed:
+
+* Header
+* Paragraph showing the result of `add(2, 8)`
+* Paragraph showing the kebab-case output
+* Footer
+* All SCSS styles from Day 1
+
+This confirmed that the loader chain and imports were working correctly.
+
+#### 7. Ran the production build to check tree shaking
+
+Running:
+npm run build
+
+generated the optimized `dist` folder. Webpack removed the unused exports from the `strings.js` file in the final bundle, which is exactly what tree shaking is supposed to do. Only the code required by the app is included.
+
+#### 8. Ran all linters again
+
+I ran:
+npm run lint
+All files passed except for the expected “magic number” warning in `index.js`. This warning is intentional and was also present in the instructor’s code, so it is acceptable to leave it as-is for this example.
+
+### What I Learned Today
+
+* How Webpack loaders allow bundling non-JavaScript files
+* The order in which loaders must run for SCSS (`sass-loader` → `css-loader` → `style-loader`)
+* How to import SCSS directly into JavaScript so Webpack can process it
+* How to structure additional utility modules and export multiple functions
+* What tree shaking is, and how Webpack removes unused exports during production builds
+* How to confirm tree shaking by comparing dev and production output
+* How to keep the development workflow clean by running linters regularly
+
