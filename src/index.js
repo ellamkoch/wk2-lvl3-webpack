@@ -18,7 +18,8 @@ import createFooter from "./components/footer";
 
 // Imports utility functions
 import { add, safeDivide, addMany } from "./utils/math";
-import { toKebabCase } from "./utils/strings.js";
+import * as strings from "./utils/strings";
+// import { toKebabCase } from "./utils/strings.js";
 
 // Import the SCSS styles (Webpack will process this using loaders)
 import "./styles.scss";
@@ -82,7 +83,7 @@ function main() {
     // Demonstration of using the string utility for tree-shaking (toKebabCase)
     // This is intentionally used alone so Webpack tree-shaking can remove the other unused string utilities (capitalize, reverse) in production mode.
     const kebabParagraph = document.createElement("p");
-    kebabParagraph.textContent = `Kebab case of "Webpack Bundler Demo" is: "${toKebabCase(
+    kebabParagraph.textContent = `Kebab case of "Webpack Bundler Demo" is: "${strings.toKebabCase(
     "Webpack Bundler Demo"
   )}"`;
 

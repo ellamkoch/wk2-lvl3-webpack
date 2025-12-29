@@ -20,11 +20,14 @@ const HtmlWebpackPlugin = require("html-webpack-plugin");
 
 // @type {import('webpack').Configuration}
 module.exports = { // Where Webpack starts bundling
-    entry: "./src/index.js", // Main entry point of the application
-
+    entry: {
+        main: "./src/index.js", // Main entry point of the application
+        admin: "./src/admin.js", //2nd entry for a new page
+        contacts: "./src/contacts.js"
+    },
     // Output config
     output: {
-        filename: "main.js", // Final bundled JS file
+        filename: "[name].js", // Final bundled JS files, based upon name
         path: path.resolve(__dirname, "dist"), // Output directory
         clean: true // cleans the dist folder b4 each build
     },
@@ -49,8 +52,18 @@ module.exports = { // Where Webpack starts bundling
                 test: /\.scss$/i,
                 use: [
                     "style-loader", // 3. Injects styles into the DOM
-                    "css-loader",   // 2. Turns CSS into CommonJS modules
-                    "sass-loader"   // 1. Compiles SCSS to CSS
+                    {
+                        loader: "css-loader", // 2. Turns CSS into CommonJS modules
+                        options: {
+                            sourceMap: true
+                        }
+                    },
+                    {
+                        loader: "sass-loader",   // 1. Compiles SCSS to CSS
+                        options: {
+                            sourceMap: true
+                        }
+                    }
                 ]
             },
             {
@@ -62,15 +75,29 @@ module.exports = { // Where Webpack starts bundling
                 // Babel options are read from babel.config.json
                 }
             }
+
         ]
+
     },
 
     // plugins
     plugins: [
     // Generate an index.html in dist using src/index.html as a template and injects our bundled <script> tag.
         new HtmlWebpackPlugin({
+            filename: "index.html",
             template: "./src/index.html",
             title: "Webpack Bundler Demo"
+        }),
+        new HtmlWebpackPlugin({
+            filename: "admin.html",
+            template: "./src/admin.html",
+            title: "Administrators"
+        }),
+        new HtmlWebpackPlugin({
+            filename: "contacts.html",
+            template: "./src/contacts.html",
+            title: "Contacts"
         })
     ]
 };
+
