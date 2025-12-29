@@ -1,0 +1,16 @@
+// Babel automatically converts modern js es6+ into older js so older browsers can understand it.
+//basically makes the js backwards compatible for older browsers.
+
+{
+  "presets": [
+    [
+      "@babel/preset-env",
+      {
+        "targets": {// tells it what the lowest versions it will support are
+          "chrome": "80",
+          "firefox": "78"
+        }
+      }
+    ]
+  ]
+}

@@ -218,3 +218,114 @@ All files passed except for the expected “magic number” warning in `index.js
 * How to confirm tree shaking by comparing dev and production output
 * How to keep the development workflow clean by running linters regularly
 
+## Week 2 – Day 3: Babel, Modern JavaScript Features, and Updated Webpack Configuration
+
+Day 3 focused on expanding the Webpack setup to support modern JavaScript syntax while still producing browser-compatible output. We also extended our utility modules, updated the main entry file to demonstrate several ES2020+ features, added Babel to transpile modern code, and verified everything through the dev server, production build, and linting.
+
+### Goal for Day 3
+
+The objectives for today were:
+
+* Install and configure Babel so Webpack can transpile modern JavaScript
+* Add a Babel configuration file with target browsers
+* Update `webpack.config.js` to include the Babel loader
+* Expand the math utilities with more examples
+* Update `index.js` to demonstrate optional chaining, nullish coalescing, rest parameters, and recursion
+* Confirm that the development and production builds work correctly
+* Run all linters and make small ESLint adjustments as needed for the growing codebase
+
+### What I Did
+
+#### 1. Installed Babel and set up the configuration file
+
+I installed the required Babel packages:
+npm install --save-dev @babel/core babel-loader @babel/preset-env
+
+Then I created a `babel.config.json` file with the preset Ulises gave us. This tells Babel to convert modern JavaScript (optional chaining, nullish coalescing, arrow functions, etc.) into syntax supported by Chrome 80 and Firefox 78. This ensures compatibility without generating overly large bundles.
+
+#### 2. Updated `webpack.config.js` to use Babel
+
+Inside the `module.rules` array, I added a new rule for JavaScript files:
+{
+test: /\.js$/i,
+exclude: /node_modules/,
+use: {
+loader: "babel-loader"
+}
+}
+
+Because of this, Webpack now processes `.js` files through Babel before bundling. This allows me to write modern ES2020+ syntax without worrying about browser support.
+
+I kept the SCSS loader chain from Day 2, so both SCSS and JS are now fully integrated into the Webpack build.
+
+#### 3. Expanded `utils/math.js` with additional functions
+
+I updated the math utilities to include more examples of named exports:
+
+* `add(a, b)` – original from Day 1
+* `addMany(...values)` – uses rest parameters and `reduce()`
+* `safeDivide(numerator, denominator)` – safe fallback using `null`
+* `factorial(n)` – recursive example
+
+Each function now has clear comments describing its purpose and behavior.
+
+#### 4. Updated `index.js` to demonstrate modern JavaScript features
+
+I rewrote `src/index.js` to include and demonstrate:
+
+* **Rest parameters** via `addMany(1, 2, 3, 4, 5)`
+* **Optional chaining (`?.`)** for safely checking nested object properties
+* **Nullish coalescing (`??`)** to provide fallback values only when needed
+* **Template literals** for constructing output strings
+* **Safe operations** such as `safeDivide(10, 0)`
+* **Tree shaking behavior** by importing only `toKebabCase` from `strings.js`
+
+This resulted in several new paragraphs being added to the DOM, all displaying processed utility output. I also included comments throughout the file to explain the new concepts clearly.
+
+#### 5. Adjusted ESLint configuration to support the updated file
+
+Because `index.js` naturally grew longer due to today’s demonstrations, I increased:
+"max-statements": 50
+
+This prevents ESLint from flagging the file size during this learning exercise. No other ESLint rules needed changes, as `ecmaVersion: "latest"` already supports all modern syntax used today.
+
+#### 6. Verified both dev and production builds
+
+I ran:
+npm run dev
+
+* SCSS loading still worked
+* Babel transpilation worked
+* The new paragraphs correctly displayed values from the math and string utilities
+* No browser errors occurred
+
+Then I ran:
+npm run build
+
+and Webpack successfully produced a production-ready bundle. Tree shaking kept only the functions actually used in `index.js`.
+
+#### 7. Ran linters again to confirm a clean workspace
+
+Running:
+npm run lint
+
+and confirmed that:
+
+* JavaScript passed linting (with the expected “magic number” warning still present in the example math output)
+* SCSS passed linting
+* HTML passed linting
+
+Everything matched the instructor’s output.
+
+### What I Learned Today
+
+* How Babel works alongside Webpack to transpile modern JavaScript
+* How to configure `babel-loader` to read rules from `babel.config.json`
+* How optional chaining (`?.`) prevents runtime errors in nested objects
+* How nullish coalescing (`??`) provides safe fallback values
+* How rest parameters and `reduce()` work in real code
+* How recursion is written and used in utility modules
+* How Webpack handles both CSS/SCSS and JavaScript through loader chains
+* How small, modular JS files come together cleanly through imports and tree shaking
+* How to maintain consistent linting rules as the codebase grows
+

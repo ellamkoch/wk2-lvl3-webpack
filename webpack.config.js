@@ -15,17 +15,17 @@
 // - How to process HTML templates
 // - How to use plugins/loaders (later)
 
-const path = require('path');
+const path = require("path");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 
 // @type {import('webpack').Configuration}
 module.exports = { // Where Webpack starts bundling
-    entry: './src/index.js', // Main entry point of the application
+    entry: "./src/index.js", // Main entry point of the application
 
-// Output config
+    // Output config
     output: {
-        filename: 'main.js', // Final bundled JS file
-        path: path.resolve(__dirname, 'dist'), // Output directory
+        filename: "main.js", // Final bundled JS file
+        path: path.resolve(__dirname, "dist"), // Output directory
         clean: true // cleans the dist folder b4 each build
     },
 
@@ -45,13 +45,22 @@ module.exports = { // Where Webpack starts bundling
     module: {
         rules: [
             {
-            // Handle .scss files with sass-loader, css-loader, and style-loader
+                // Handle .scss files with sass-loader, css-loader, and style-loader
                 test: /\.scss$/i,
                 use: [
                     "style-loader", // 3. Injects styles into the DOM
                     "css-loader",   // 2. Turns CSS into CommonJS modules
                     "sass-loader"   // 1. Compiles SCSS to CSS
                 ]
+            },
+            {
+                // Transpile JS files using Babel (excluding node_modules)
+                test: /\.js$/i,
+                exclude: /node_modules/,
+                use: {
+                    loader: "babel-loader"
+                // Babel options are read from babel.config.json
+                }
             }
         ]
     },
